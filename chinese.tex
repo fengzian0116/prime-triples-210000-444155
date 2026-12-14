@@ -1,0 +1,84 @@
+\begin{abstract}
+我们在 $210000\le x\le 444155$ 的范围内排除一个三元移位乘积方程的素数解。利用互素性和正性，首素数的候选数由 18471 降至 11780。再用短区间整除检验和判别式的完全平方检验穷尽剩余素数对。证明没有预设后两个素数的上界。
+\end{abstract}
+\section{方程及其范围}
+令 $A=56111616$，$B=56111237$，则 $A-B=379$。
+\begin{theorem}
+若 $x<y<z$ 均为素数且 $210000\le x\le 444155$，则
+\[
+ A(x-1)(y-1)(z-1)\ne Bxyz+1 .
+\]
+\end{theorem}
+为说明系数的来源，取 $F=\{7,13,17,19,23,83\}$。此时 $A=\tfrac32\prod_{p\in F}(p-1)$，$B=\prod_{p\in F}p$。当 $x,y,z$ 是三个大于 83 的互异素数且 $N=Bxyz$ 时，若上式取等号，恰好对应 $3\varphi(N)=2(N+1)$。
+
+\begin{proof}
+反设等号成立，并令
+\[
+ a=A(x-1),\qquad b=Bx,\qquad d=a-b=379x-A .
+\]
+由 $a(y-1)(z-1)=byz+1$ 可知 $d>0$ 且 $\gcd(a,b)=1$。故 $x\ge148052$。又有
+\[
+ 1-3/x\le(1-1/x)(1-1/y)(1-1/z)
+       =B/A+1/(Axyz)\le B/A+1/(Ax).
+\]
+因此 $379x\le3A+1$，即 $x\le444155$。本文仅讨论该自然范围内定理指定的闭区间。
+
+\subsection{化为两个素数的问题}
+展开原式，可得两个等价的恒等式
+\begin{align*}
+ d\,yz&=a(y+z-1)+1,\\
+ (dy-a)z&=a(y-1)+1 .
+\end{align*}
+由此 $dy-a$ 与 $dz-a$ 均为正，且有
+\[
+ (dy-a)(dz-a)=ab+d=:W .
+\]
+
+\subsection{可调分界的搜索}
+固定 $x$，记
+\[
+ v=\lfloor a/d\rfloor+1,\quad L=\max(x+1,v),\quad
+ X=\max\{L,v+\lfloor\sqrt{4v^2/d}\rfloor\}.
+\]
+由 $dy>a$ 得 $y\ge L$。选择分界点 $X$ 只是为了平衡两段计算量。任取整数 $X\ge L$ 都能覆盖全部情形。
+
+在 $L\le y<X$ 时，素性要求 $y\equiv1$ 或 $5\pmod6$。检查 $dy-a$ 是否整除 $W$。这等价于检查 $dy-a$ 是否整除 $a(y-1)+1$，因为
+\[
+ d\bigl(a(y-1)+1\bigr)=W+a(dy-a),\qquad
+ \gcd(d,dy-a)=\gcd(d,a)=1 .
+\]
+商 $z=(a(y-1)+1)/(dy-a)$ 必须为大于素数 $y$ 的素数。
+
+在 $X\le y<z$ 时，记 $M=yz$。由 $(y-X)(z-X)\ge0$ 得 $M\ge X(y+z)-X^2$。代入 $a(y+z)=dM+a-1$，可得
+\[
+ M\le P=\left\lfloor\frac{X(a(X-1)+1)}{dX-a}\right\rfloor .
+\]
+由于 $y,z$ 均为奇数，$4a$ 整除 $bM+1$。又因 $\gcd(b,4a)=1$，只可能有
+\[
+ M=m_0+4aj\le P,\quad j\in\mathbb N_0,\qquad
+ m_0\equiv-b^{-1}\pmod{4a},\quad 0<m_0<4a .
+\]
+和 $s=(dM+a-1)/a$ 为整数，判别式 $s^2-4M$ 必须等于 $(z-y)^2$。若判别式为正完全平方数，可还原两根，直接检验其素性和范围。
+
+\subsection{整数枚举}
+首个保留的 $x$ 为 $210011$。此时
+\[
+ d=23482553,\quad L=501820,\quad X=502027,
+\]
+\[
+ m_0=44028859173257,\qquad P=609196321369050 .
+\]
+最后一个保留的 $x$ 为 $444127$。全区间的计算结果如下。
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+通过互素性和正性检验的首素数 & 11780\\
+满足 $L\le y<X$ 且 $y\equiv\pm1\pmod6$ 的候选数 & 178674\\
+等差数列中不超过 $P$ 的候选乘积 & 33758\\
+符合要求的素数对 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+两段搜索覆盖所有可能的有序素数对，故结论成立。
+\end{proof}
+\noindent\textbf{核验。} \texttt{Proof.lean} 的形式证书先用模平方剩余筛选，再精确计算整数平方根。\texttt{audit.py} 则直接用整数平方根判断。表中计数来自后者，也记录在 \texttt{counts.txt} 中。正式入口为 \texttt{main\_result}。

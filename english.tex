@@ -1,0 +1,84 @@
+\begin{abstract}
+We exclude prime solutions of a shifted product equation in three variables for $210000\le x\le 444155$. Coprimality and positivity reduce 18471 possible first primes to 11780. A short divisibility search and a square-discriminant test exhaust the remaining pairs. The larger two primes have no assumed upper bound.
+\end{abstract}
+\section{The equation and its range}
+Put $A=56111616$ and $B=56111237$, so $A-B=379$.
+\begin{theorem}
+For all primes $x<y<z$ with $210000\le x\le 444155$ one has
+\[
+ A(x-1)(y-1)(z-1)\ne Bxyz+1 .
+\]
+\end{theorem}
+For motivation, take $F=\{7,13,17,19,23,83\}$. Then $A=\tfrac32\prod_{p\in F}(p-1)$ and $B=\prod_{p\in F}p$. The equation with equality is the condition $3\varphi(N)=2(N+1)$ for $N=Bxyz$ when $x,y,z$ are distinct primes larger than 83.
+
+\begin{proof}
+Suppose equality holds and put
+\[
+ a=A(x-1),\qquad b=Bx,\qquad d=a-b=379x-A .
+\]
+The equation $a(y-1)(z-1)=byz+1$ implies $d>0$ and $\gcd(a,b)=1$. Hence $x\ge148052$. Also,
+\[
+ 1-3/x\le(1-1/x)(1-1/y)(1-1/z)
+       =B/A+1/(Axyz)\le B/A+1/(Ax).
+\]
+Consequently $379x\le3A+1$ and $x\le444155$. The theorem concerns the stated closed subinterval of this natural range.
+
+\subsection{Reduction to two primes}
+Expansion gives two equivalent forms
+\begin{align*}
+ d\,yz&=a(y+z-1)+1,\\
+ (dy-a)z&=a(y-1)+1 .
+\end{align*}
+Both $dy-a$ and $dz-a$ are positive. In particular
+\[
+ (dy-a)(dz-a)=ab+d=:W .
+\]
+
+\subsection{A search with an adjustable boundary}
+For fixed $x$, write
+\[
+ v=\lfloor a/d\rfloor+1,\quad L=\max(x+1,v),\quad
+ X=\max\{L,v+\lfloor\sqrt{4v^2/d}\rfloor\}.
+\]
+The inequality $dy>a$ forces $y\ge L$. The split at $X$ serves only to balance two finite computations. Any integer $X\ge L$ gives the same coverage.
+
+For $L\le y<X$, primality requires $y\equiv1$ or $5\pmod6$. Check whether $dy-a$ divides $W$. This is equivalent to divisibility of $a(y-1)+1$ by $dy-a$, since
+\[
+ d\bigl(a(y-1)+1\bigr)=W+a(dy-a),\qquad
+ \gcd(d,dy-a)=\gcd(d,a)=1 .
+\]
+The quotient $z=(a(y-1)+1)/(dy-a)$ must be a prime larger than the prime $y$.
+
+For $X\le y<z$, put $M=yz$. As $(y-X)(z-X)\ge0$, we have $M\ge X(y+z)-X^2$. Substituting $a(y+z)=dM+a-1$ yields
+\[
+ M\le P=\left\lfloor\frac{X(a(X-1)+1)}{dX-a}\right\rfloor .
+\]
+Both $y$ and $z$ are odd, so $4a$ divides $bM+1$. As $\gcd(b,4a)=1$, the only possibilities are
+\[
+ M=m_0+4aj\le P,\quad j\in\mathbb N_0,\qquad
+ m_0\equiv-b^{-1}\pmod{4a},\quad 0<m_0<4a .
+\]
+The sum $s=(dM+a-1)/a$ is integral and the discriminant $s^2-4M$ must equal $(z-y)^2$. For any positive square one can reconstruct the two roots and check primality and the bounds directly.
+
+\subsection{Integer enumeration}
+The first surviving $x$ is $210011$. Here
+\[
+ d=23482553,\quad L=501820,\quad X=502027,
+\]
+\[
+ m_0=44028859173257,\qquad P=609196321369050 .
+\]
+The last surviving $x$ is $444127$. Over the full interval the calculation gives
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+First primes after the coprimality and sign checks & 11780\\
+Trials with $L\le y<X$ and $y\equiv\pm1\pmod6$ & 178674\\
+Products in the progression up to $P$ & 33758\\
+Admissible pairs & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two searches exhaust all possible ordered pairs, proving the claim.
+\end{proof}
+\noindent\textit{Verification.} The formal certificate in \texttt{Proof.lean} uses modular square filters followed by exact square roots. The separate \texttt{audit.py} uses integer square roots directly. The table gives its counts, also recorded in \texttt{counts.txt}. The formal entry is \texttt{main\_result}.

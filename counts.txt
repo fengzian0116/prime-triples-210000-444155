@@ -1,0 +1,3 @@
+No solution.
+States by number of unknown primes: {2: 11780}
+Certificate counts: {'pair states': 11780, 'primes in interval': 18471, 'trial products': 33758, 'trial y': 178674}
